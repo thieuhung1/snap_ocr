@@ -1,0 +1,31 @@
+[package]
+name = "snap_ocr"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight Windows desktop app in Rust to extract and copy text from images using built-in Windows OCR"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.28", default-features = false, features = ["glow", "default_fonts"] }
+egui = { version = "0.28", default-features = false, features = ["default_fonts"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp"] }
+arboard = "3"
+rfd = "0.15"
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
